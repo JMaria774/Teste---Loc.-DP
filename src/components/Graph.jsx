@@ -606,7 +606,7 @@ export default function Graph({
   // Theme
   dark,
 }) {
-  const [displayMode, setDisplayMode] = useState('relative');
+  const [displayMode, setDisplayMode] = useState('power');
 
   const hasDistData =
     distances &&
