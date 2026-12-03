@@ -206,7 +206,8 @@ function DistanceGraph({
       type: 'scatter',
     });
 
-    // Smooth approximate decay curve.
+  /* // CURVAS DE DECAIMENTO MEDIO DO SINAL; CURVA APROXIMADA RSSI; TENDENCIA MEDIA DE PERDA
+  // Smooth approximate decay curve.
     if (displayedMeanPr.length === distances.length) {
       t.push({
         x: distances,
@@ -230,7 +231,7 @@ function DistanceGraph({
         type: 'scatter',
       });
     }
-
+*/
     return t;
   }, [
     distances,
