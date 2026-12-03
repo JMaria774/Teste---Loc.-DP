@@ -119,24 +119,36 @@ function DistanceGraph({
   );
 
   // Uncertainty limits.
+  // In loss mode, the limits must be inverted because Pt - Pr
+  // reverses the order of the upper and lower bounds.
   const bandUpper = useMemo(() => {
     if (!uncertainty || !Array.isArray(uncertainty.upper)) return [];
 
-    return isLoss
-      ? convertPowerValues(uncertainty.lower, Pt, 'loss')
-      : isRelative
-        ? convertPowerValues(uncertainty.upper, Pt, 'relative')
-        : uncertainty.upper.map((value) => value - Pt);
+    if (isLoss) {
+      return convertPowerValues(uncertainty.lower, Pt, 'loss');
+    }
+
+    if (isRelative) {
+      return convertPowerValues(uncertainty.upper, Pt, 'relative');
+    }
+
+    // dBm mode: preserve the original uncertainty values.
+    return uncertainty.upper;
   }, [uncertainty, Pt, isLoss, isRelative]);
 
   const bandLower = useMemo(() => {
     if (!uncertainty || !Array.isArray(uncertainty.lower)) return [];
 
-    return isLoss
-      ? convertPowerValues(uncertainty.upper, Pt, 'loss')
-      : isRelative
-        ? convertPowerValues(uncertainty.lower, Pt, 'relative')
-        : uncertainty.lower.map((value) => value - Pt);
+    if (isLoss) {
+      return convertPowerValues(uncertainty.upper, Pt, 'loss');
+    }
+
+    if (isRelative) {
+      return convertPowerValues(uncertainty.lower, Pt, 'relative');
+    }
+
+    // dBm mode: preserve the original uncertainty values.
+    return uncertainty.lower;
   }, [uncertainty, Pt, isLoss, isRelative]);
 
   const traces = useMemo(() => {
@@ -394,24 +406,36 @@ function HeightGraph({
     [Pr, Pt, displayMode]
   );
 
+  // Uncertainty limits.
+  // In loss mode, the limits must be inverted.
   const bandUpper = useMemo(() => {
     if (!uncertainty || !Array.isArray(uncertainty.upper)) return [];
 
-    return isLoss
-      ? convertPowerValues(uncertainty.lower, Pt, 'loss')
-      : isRelative
-        ? convertPowerValues(uncertainty.upper, Pt, 'relative')
-        : uncertainty.upper.map((value) => value - Pt);
+    if (isLoss) {
+      return convertPowerValues(uncertainty.lower, Pt, 'loss');
+    }
+
+    if (isRelative) {
+      return convertPowerValues(uncertainty.upper, Pt, 'relative');
+    }
+
+    // dBm mode: preserve the original uncertainty values.
+    return uncertainty.upper;
   }, [uncertainty, Pt, isLoss, isRelative]);
 
   const bandLower = useMemo(() => {
     if (!uncertainty || !Array.isArray(uncertainty.lower)) return [];
 
-    return isLoss
-      ? convertPowerValues(uncertainty.upper, Pt, 'loss')
-      : isRelative
-        ? convertPowerValues(uncertainty.lower, Pt, 'relative')
-        : uncertainty.lower.map((value) => value - Pt);
+    if (isLoss) {
+      return convertPowerValues(uncertainty.upper, Pt, 'loss');
+    }
+
+    if (isRelative) {
+      return convertPowerValues(uncertainty.lower, Pt, 'relative');
+    }
+
+    // dBm mode: preserve the original uncertainty values.
+    return uncertainty.lower;
   }, [uncertainty, Pt, isLoss, isRelative]);
 
   const traces = useMemo(() => {
