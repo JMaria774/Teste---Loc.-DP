@@ -205,14 +205,13 @@ function App() {
 
       const prAt1m = distCalc.Pr[idx1m];
 
-      // Find Pr at breakpoint
-      const idxR = distances.findIndex(
-        (di) => di >= distCalc.breakpoint
-      );
+// Calculate Pr at the exact breakpoint
+const breakpointCalc = calcTwoRayModel(
+  numParams,
+  [distCalc.breakpoint]
+);
 
-      const prAtR = idxR >= 0
-        ? distCalc.Pr[idxR]
-        : distCalc.Pr[distCalc.Pr.length - 1];
+const prAtR = breakpointCalc.Pr[0];
 
       setDistResult({
         distances,
