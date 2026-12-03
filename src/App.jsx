@@ -151,12 +151,11 @@ if (!Number.isFinite(n) || n <= 0) {
       const distCalc = calcTwoRayModel(numParams, distances);
       const distUncertainty = calcUncertaintyBands(distCalc.Pr, u);
 
-      // Calculate Pr exactly at the breakpoint
-const prAtR = calcTwoRayModel(
-  numParams,
-  [distCalc.breakpoint]
-).Pr[0];
-
+const idxR = distances.findIndex((di) => di >= distCalc.breakpoint);
+const prAtR = idxR >= 0
+  ? distCalc.Pr[idxR]
+  : distCalc.Pr[distCalc.Pr.length - 1];
+      
       setDistResult({
         distances,
         Pr: distCalc.Pr,
